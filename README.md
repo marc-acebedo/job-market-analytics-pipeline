@@ -2,9 +2,9 @@
 
 An automated pipeline, built in **Google Apps Script**, that collects data analyst job postings in the Barcelona area every day, removes duplicates, uses the **Gemini API** to turn each posting into structured data, and scores it with a fixed, transparent rubric. Results are stored in **Google Sheets** and summarised in an anonymised dashboard.
 
-**Live dashboard:** https://YOUR-USERNAME.github.io/job-market-analytics-pipeline/
+**Live dashboard:** https://marc-acebedo.github.io/job-market-analytics-pipeline/
 
-[![Dashboard](assets/cover.png)](https://YOUR-USERNAME.github.io/job-market-analytics-pipeline/)
+[![Dashboard](assets/cover.png)](https://marc-acebedo.github.io/job-market-analytics-pipeline/)
 
 ## Key findings (12 Nov – 21 Dec 2026)
 
