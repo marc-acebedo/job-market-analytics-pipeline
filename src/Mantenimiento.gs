@@ -12,11 +12,11 @@ function setupTriggers() {
 
 /** Prueba rápida sin tocar la Sheet: lee una oferta de LinkedIn y la pasa por Gemini y el scoring. */
 function testOneOffer() {
-  const url = 'https://www.linkedin.com/jobs/view/4493784406';   // Cambia el ID por cualquier oferta
-  const textoAlerta = 'Junior Data Analyst – Automation & Reporting\nInPost España\nBarcelona';   // Lo que trae la alerta de Gmail
+  const url = 'https://www.linkedin.com/jobs/view/0000000000';   // Cambia el ID por cualquier oferta
+  const textoAlerta = 'Junior Data Analyst – Automation & Reporting\nAcme\nBarcelona';   // Lo que trae la alerta de Gmail
   const ss = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
   const cfg = getConfig_(ss);
-  const page = fetchOfferText_(url, getSecret_('SERPER_API_KEY', false), cfg, { puesto: 'Junior Data Analyst – Automation & Reporting', empresa: 'InPost España' });
+  const page = fetchOfferText_(url, getSecret_('SERPER_API_KEY', false), cfg, { puesto: 'Junior Data Analyst – Automation & Reporting', empresa: 'Acme' });
   Logger.log('Texto leído: ' + page.len + ' caracteres · completo: ' + page.completo + ' · fuente: ' + page.fuente);
   Logger.log(truncate_(page.text, 1500));
 
@@ -30,7 +30,7 @@ function testOneOffer() {
 
 /** Diagnóstico de Serper Scrape: qué devuelve exactamente para una oferta de LinkedIn. */
 function testScrape() {
-  const url = 'https://www.linkedin.com/jobs/view/4493784406';
+  const url = 'https://www.linkedin.com/jobs/view/0000000000';
   const res = UrlFetchApp.fetch('https://scrape.serper.dev', {
     method: 'post', contentType: 'application/json', headers: { 'X-API-KEY': getSecret_('SERPER_API_KEY', true) },
     payload: JSON.stringify({ url: url, includeMarkdown: true }), muteHttpExceptions: true

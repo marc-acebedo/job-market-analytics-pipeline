@@ -244,9 +244,9 @@ function fetchOffersFromSerper_(serperKey, window) {
 
 /**
  * Saca puesto, empresa y ciudad de los títulos de Google:
- *   "Data Analyst Junior en Prenomics — Barcelona"   (formato de Google Empleos)
- *   "Criteo hiring Data Analyst Intern in Barcelona, Catalonia, Spain | LinkedIn"
- *   "Data Analyst Intern - Criteo - LinkedIn"
+ *   "Data Analyst Junior en Acme — Barcelona"   (formato de Google Empleos)
+ *   "Acme hiring Data Analyst Intern in Barcelona, Catalonia, Spain | LinkedIn"
+ *   "Data Analyst Intern - Acme - LinkedIn"
  */
 function parseSerperTitle_(title) {
   const t = String(title || '').replace(/\s*\|\s*LinkedIn\s*$/i, '').trim();

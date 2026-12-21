@@ -240,7 +240,7 @@ function fetchPageText_(url) {
  * Solo la acepta si la página contiene el puesto y la empresa.
  */
 function findOfferElsewhere_(puesto, empresa, serperKey) {
-  // Empresa sin comillas y solo sus primeras palabras: "Volkswagen Group España Distribución" → Volkswagen Group
+  // Empresa sin comillas y solo sus primeras palabras: "Acme Iberia Distribución S.L." → Acme Iberia
   const empresaCorta = String(empresa || '').split(/[|·,(]/)[0].trim().split(/\s+/).slice(0, 2).join(' ');
   const q = '"' + puesto + '" ' + empresaCorta + ' -site:linkedin.com';
   const all = serperSearch_(q, serperKey, 6);
